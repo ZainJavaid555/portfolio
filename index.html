@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zain Javaid | ZJ Studios Game Developer</title>
+<meta name="description" content="Zain Javaid, founder of ZJ Studios. Unity, Unreal, Roblox and Blender game developer. Single player and multiplayer games for mobile, PC and web, made from scratch with full ownership.">
+<meta property="og:title" content="Zain Javaid | ZJ Studios">
+<meta property="og:description" content="Games for mobile, PC, web and Roblox. From first idea to store launch.">
+<meta property="og:image" content="assets/img/puppy.webp">
+<link rel="icon" href="assets/icon/zj-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0a1c; --bg2:#161029; --card:#1c1533; --line:#2c2350;
+  --text:#f3f0ff; --muted:#a79fc6; --red:#ff3b4f; --red2:#ff6a3d; --yellow:#ffc93c; --green:#3ee08f;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;letter-spacing:.3px;line-height:1.1}
+.eyebrow{display:inline-block;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,4.5vw,50px);margin-bottom:12px}
+.sec-head p{color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,10,28,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.brand img{height:38px;width:auto}
+.brand small{display:block;font-weight:700;font-size:12px;color:var(--muted);line-height:1}
+.links{display:flex;gap:28px;font-weight:800;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:16px;padding:14px 24px;border-radius:999px;transition:transform .15s,box-shadow .15s;cursor:pointer;border:0}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 8px 28px rgba(255,59,79,.35)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,59,79,.5)}
+.btn-ghost{border:2px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:80px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(255,59,79,.22),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-250px;bottom:-250px;width:650px;height:650px;background:radial-gradient(circle,rgba(110,80,255,.22),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,6.2vw,76px);margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--yellow),var(--red2) 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:520px;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.stat b{display:block;font-family:"Lilita One";font-size:34px;font-weight:400;line-height:1}
+.stat span{font-size:14px;color:var(--muted);font-weight:700}
+.stars{color:var(--yellow)}
+.hero-art{position:relative;height:500px}
+.hero-art .tile{position:absolute;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.08);box-shadow:0 30px 60px rgba(0,0,0,.5);background:var(--card)}
+.hero-art .tile video,.hero-art .tile img{width:100%;height:100%;object-fit:cover}
+.t1{width:78%;aspect-ratio:16/9;top:0;right:0;transform:rotate(2deg)}
+.t2{width:62%;aspect-ratio:16/9;bottom:20px;left:0;transform:rotate(-3deg)}
+.t3{width:30%;aspect-ratio:9/16;bottom:0;right:4%;transform:rotate(4deg);z-index:2}
+.badge{position:absolute;z-index:3;top:46%;left:6%;background:#fff;color:#1b1430;border-radius:16px;padding:10px 16px;font-weight:900;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.badge img{width:34px;height:34px;border-radius:9px}
+
+/* engines strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:22px 0}
+.strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 26px;font-weight:900;color:var(--muted);font-size:15px}
+.strip span::before{content:"◆";color:var(--red);margin-right:9px;font-size:11px;vertical-align:2px}
+
+/* own games */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.game:hover{transform:translateY(-4px);border-color:#4a3d80}
+.game .shot{aspect-ratio:16/10;overflow:hidden;background:#241b44}
+.game .shot img,.game .shot video{width:100%;height:100%;object-fit:cover}
+.game .shot.fit img{object-fit:contain;background:radial-gradient(circle at 50% 40%,#3a2d6e,#1c1533)}
+.game .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.game .top{display:flex;gap:14px;align-items:center}
+.game .top img{width:56px;height:56px;border-radius:14px;flex:none}
+.game h3{font-size:23px}
+.game .sub{font-size:14px;color:var(--muted);font-weight:700}
+.game p{color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tag{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:#2a2150;color:#cfc6f5}
+.store{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14px;color:#fff;background:#000;border:1px solid #3b3b3b;border-radius:11px;padding:8px 14px;align-self:flex-start}
+.store:hover{border-color:#888}
+.store svg{width:16px;height:16px;fill:#fff}
+
+.soon2 .soon-art{position:relative;background:radial-gradient(circle at 50% 120%,#ff3b4f 0%,#7b2cbf 38%,#1c1533 75%);display:grid;place-items:center;overflow:hidden}
+.soon-art .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,201,60,.35),transparent 55%);animation:pulse 3s ease-in-out infinite}
+.soon-art .tiles{position:relative;display:flex;gap:18px;align-items:center}
+.soon-art .tl{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.18);overflow:hidden}
+.soon-art .tl span{font-family:"Lilita One";font-size:52px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.soon-art .tl img{width:100%;height:100%;object-fit:cover}
+.soon-art .t-a{background:linear-gradient(135deg,#ff6a3d,#ff3b4f);transform:rotate(-10deg) translateY(8px);animation:floatA 4s ease-in-out infinite}
+.soon-art .t-b{width:122px;height:122px;border-radius:30px;border-color:#fff;z-index:2;animation:floatB 4s ease-in-out infinite}
+.soon-art .t-c{background:linear-gradient(135deg,#3ee08f,#1fa2ff);transform:rotate(10deg) translateY(8px);animation:floatA 4s ease-in-out infinite reverse}
+.soon-art .sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc93c;opacity:.8;animation:twinkle 2.4s ease-in-out infinite}
+.soon-art .sparks i:nth-child(1){top:18%;left:14%}.soon-art .sparks i:nth-child(2){top:28%;right:16%;animation-delay:.6s}
+.soon-art .sparks i:nth-child(3){bottom:22%;left:22%;animation-delay:1.1s}.soon-art .sparks i:nth-child(4){top:12%;right:34%;animation-delay:1.6s;background:#fff}
+.soon-art .sparks i:nth-child(5){bottom:16%;right:24%;animation-delay:.3s;background:#fff}.soon-art .sparks i:nth-child(6){top:50%;left:6%;animation-delay:1.9s}
+.soon2 .pill{font-size:13px;font-weight:900;color:var(--yellow);background:rgba(255,201,60,.12);padding:6px 14px;border-radius:999px}
+@keyframes floatA{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes floatB{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+/* client work */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;font-weight:900;font-size:14px;color:var(--muted);background:transparent;border:2px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.work .game.hide{display:none}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;color:var(--muted);font-weight:800;font-size:14px;background:repeating-linear-gradient(45deg,#1f173a,#1f173a 14px,#241b44 14px,#241b44 28px)}
+.ph b{font-family:"Lilita One";font-weight:400;font-size:26px;color:var(--text)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.svc{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#2a2150}
+.svc h3{font-size:22px}
+.svc p{color:var(--muted);font-size:15.5px;flex:1}
+.svc .rating{font-weight:900;font-size:14px}
+.svc a.more{font-weight:900;color:var(--red2);font-size:15px}
+.svc a.more:hover{color:var(--yellow)}
+
+.promises{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;border-top:4px solid var(--red)}
+.pr .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#2a2150;margin-bottom:14px}
+.pr h3{font-size:22px;margin-bottom:8px}
+.pr p{color:var(--muted);font-size:15.5px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{padding:26px 22px;border-radius:var(--r);border:1px dashed #3a2f66;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:"Lilita One";font-size:44px;color:var(--red);line-height:1;display:block;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* reviews */
+.reviews{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rev-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.score{display:flex;gap:18px;align-items:center}
+.score b{font-family:"Lilita One";font-weight:400;font-size:72px;line-height:1}
+.score div{font-weight:800;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative}
+.q::before{content:"“";position:absolute;top:6px;right:22px;font-family:"Lilita One";font-size:90px;color:#3a2d6e;line-height:1}
+.q .qs{color:var(--yellow);letter-spacing:3px;font-size:17px}
+.q p{font-size:17.5px;font-weight:700;margin:14px 0 22px;flex:1}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;flex:none}
+.who b{display:block;font-size:16px;font-weight:900}
+.who small{color:var(--muted);font-weight:700;font-size:13px}
+.who em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:var(--green);background:rgba(62,224,143,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.slider-head{display:flex;justify-content:space-between;align-items:center;margin:54px 0 18px}
+.slider-head h3{font-size:26px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--text);font-size:20px;font-weight:900;cursor:pointer}
+.arrows button:hover{border-color:var(--text)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.qs-slide{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.qs-slide::before{font-size:70px}
+.qs-slide p{font-size:16px}
+.soon{border:2px dashed #3a2f66;background:transparent;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:14px;min-height:420px}
+.soon .ic{font-size:44px;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:#2a2150}
+.soon h3{font-size:26px}
+.soon p{color:var(--muted);max-width:280px}
+.soon .pill{font-size:13px;font-weight:900;color:var(--yellow);background:rgba(255,201,60,.12);padding:6px 14px;border-radius:999px}
+.stat .stars{color:var(--yellow)}
+
+/* final */
+.final{text-align:center}
+.final .box{background:linear-gradient(135deg,#2b1250,#4a1238 60%,#5b1a24);border-radius:28px;padding:70px 30px;position:relative;overflow:hidden}
+.final h2{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.final p{color:#e3d9ff;max-width:560px;margin:0 auto 30px}
+footer{padding:34px 0;color:var(--muted);font-size:14px;font-weight:700}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{height:380px}
+  .steps,.promises{grid-template-columns:1fr 1fr}
+  .qs-slide{flex-basis:calc((100% - 18px)/2)}
+  .links{display:none}
+}
+@media (max-width:560px){
+  section{padding:70px 0}
+  .hero-art{height:280px}
+  .steps,.promises,.quotes{grid-template-columns:1fr}
+  .qs-slide{flex-basis:86%}
+  .games,.work{grid-template-columns:1fr}
+  .badge{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="assets/icon/zj-logo.png" alt="ZJ Studios logo"><span>Zain Javaid<small>ZJ Studios</small></span></a>
+    <div class="links">
+      <a href="#games">Our Games</a>
+      <a href="#work">Client Work</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Me</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <a class="btn btn-red btn-sm" href="https://www.fiverr.com/zain_javaid" target="_blank" rel="noopener">Hire me on Fiverr</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Game developer · Founder of ZJ Studios</span>
+      <h1>I build games people <span>love to play.</span></h1>
+      <p class="lead">Single player and complex multiplayer games for mobile, PC and web. Everything is made from scratch, and you get full ownership of your game.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="https://www.fiverr.com/zain_javaid" target="_blank" rel="noopener">Start a project on Fiverr</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b><span class="stars">★</span> 4.9</b><span>from 139 Fiverr reviews</span></div>
+        <div class="stat"><b>Level 2</b><span>Fiverr seller</span></div>
+        <div class="stat"><b>5 games</b><span>live on the App Store</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="tile t1"><video src="assets/vid/lingo.mp4" poster="assets/img/lingo.webp" autoplay muted loop playsinline></video></div>
+      <div class="tile t2"><video src="assets/vid/jelly.mp4" poster="assets/img/jelly.webp" autoplay muted loop playsinline></video></div>
+      <div class="tile t3"><video src="assets/vid/navy.mp4" poster="assets/img/navy-hero.jpg" autoplay muted loop playsinline></video></div>
+      <div class="badge"><img src="assets/icon/puppy.webp" alt="">Live on the App Store</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Unity</span><span>Unreal Engine</span><span>Roblox Studio</span><span>Blender</span><span>Single Player</span><span>Complex Multiplayer</span><span>Mobile, PC &amp; Web</span>
+  </div>
+</div>
+
+<!-- OWN GAMES -->
+<section id="games">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Our own games</span>
+      <h2>Made and published by ZJ Studios</h2>
+      <p>These games are designed, built and launched by my studio. They are free to play, so you can download them and judge the quality yourself.</p>
+    </div>
+    <div class="games">
+      <article class="game">
+        <div class="shot"><img src="assets/img/puppy.webp" alt="Puppy Keyboard Escape gameplay" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><img src="assets/icon/puppy.webp" alt=""><div><h3>Puppy Keyboard Escape</h3><div class="sub">3D runner · iPhone &amp; iPad</div></div></div>
+          <p>A lost puppy runs across a giant keyboard. Dodge lava, lasers and falling keys to find the way out.</p>
+          <a class="store" href="https://apps.apple.com/us/app/puppy-keyboard-escape/id6817771883" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        </div>
+      </article>
+      <article class="game">
+        <div class="shot"><img src="assets/img/nutty.webp" alt="Nutty Stacks gameplay" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><img src="assets/icon/nutty.webp" alt=""><div><h3>Nutty Stacks</h3><div class="sub">Color sort puzzle · 500 levels</div></div></div>
+          <p>A calm nut and bolt puzzle with glossy 3D pieces, two game modes and a treasure forge to unlock.</p>
+          <a class="store" href="https://apps.apple.com/us/app/nutty-stacks-color-sort/id6828538836" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        </div>
+      </article>
+      <article class="game">
+        <div class="shot"><img src="assets/img/navy.webp" alt="Tiny Navy gameplay" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><img src="assets/icon/navy.webp" alt=""><div><h3>Tiny Navy</h3><div class="sub">Sea battle io · one thumb</div></div></div>
+          <p>Sink smaller ships, collect coins and grow your boat from a tiny tug into a mighty flagship.</p>
+          <a class="store" href="https://apps.apple.com/us/app/tiny-navy-sea-battle-io/id6822881725" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        </div>
+      </article>
+      <article class="game">
+        <div class="shot"><img src="assets/img/padel.webp" alt="Padel Squad gameplay" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><img src="assets/icon/padel.webp" alt=""><div><h3>Padel Squad</h3><div class="sub">2v2 sports · World Tour</div></div></div>
+          <p>Fast 2 vs 2 padel. Team up with your partner, bounce shots off the glass and smash your way to the title.</p>
+          <a class="store" href="https://apps.apple.com/us/app/padel-squad-2v2-smash/id6830236606" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        </div>
+      </article>
+      <article class="game">
+        <div class="shot"><img src="assets/img/dino.webp" alt="Dino Merge gameplay" loading="lazy"></div>
+        <div class="body">
+          <div class="top"><img src="assets/icon/dino.webp" alt=""><div><h3>Dino Merge</h3><div class="sub">Merge puzzle · 14 dinos</div></div></div>
+          <p>Drop and merge dinosaurs to evolve them, all the way up to the mighty T Rex. Power ups and daily rewards included.</p>
+          <a class="store" href="https://apps.apple.com/us/app/dino-merge-jurassic-drop/id6811915735" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+        </div>
+      </article>
+      <article class="game soon2">
+        <div class="shot soon-art">
+          <div class="glow"></div>
+          <div class="tiles">
+            <div class="tl t-a"><span>?</span></div>
+            <div class="tl t-b"><img src="assets/icon/dockjam.webp" alt="Dock Jam icon"></div>
+            <div class="tl t-c"><span>?</span></div>
+          </div>
+          <div class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="body">
+          <div class="top"><span class="pill">● In development</span></div>
+          <h3>More games coming soon</h3>
+          <p>Dock Jam, a cargo puzzle game, is up next. More new games are on the way and will be added here as they go live.</p>
+          <div class="tags"><span class="tag">Puzzle</span><span class="tag">Arcade</span><span class="tag">Multiplayer</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT WORK -->
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Client work</span>
+      <h2>Games we built for clients</h2>
+      <p>A selection of projects delivered for clients around the world. Hover over a card to see it move.</p>
+    </div>
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="mobile">Mobile</button>
+      <button data-f="pc">PC &amp; Web</button>
+      <button data-f="roblox">Roblox</button>
+    </div>
+    <div class="work">
+      <article class="game" data-cat="pc">
+        <div class="shot"><video src="assets/vid/lingo.mp4" poster="assets/img/lingo.webp" muted loop playsinline preload="none" data-hover></video></div>
+        <div class="body">
+          <h3>Lingo World</h3>
+          <p>A colorful 3D open town where players learn English by exploring, talking to characters and finishing quests.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">3D world</span><span class="tag">Education</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="mobile">
+        <div class="shot"><video src="assets/vid/ppm.mp4" poster="assets/img/ppm.webp" muted loop playsinline preload="none" data-hover></video></div>
+        <div class="body">
+          <h3>PPM Gold Prospecting</h3>
+          <p>A gold mining game. Ride your ATV between the town and the gold fields, buy tools and machines, dig for gold and sell it at the market.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">Mobile</span><span class="tag">Simulation</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="mobile">
+        <div class="shot"><img src="assets/img/ironlegion.webp" alt="Iron Legion town" loading="lazy"></div>
+        <div class="body">
+          <h3>Iron Legion</h3>
+          <p>A medieval strategy town builder with a fortress, resources, upgrades and gates to defend.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">Strategy</span><span class="tag">3D</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="pc">
+        <div class="shot"><img src="assets/img/pirate.webp" alt="Pirate Party round" loading="lazy"></div>
+        <div class="body">
+          <h3>Pirate Party</h3>
+          <p>A PC party game for friends. Sail between islands and battle it out in quick, funny mini game rounds.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">PC</span><span class="tag">Multiplayer</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="roblox">
+        <div class="shot"><video src="assets/vid/revival.mp4" poster="assets/img/revival.webp" muted loop playsinline preload="none" data-hover></video></div>
+        <div class="body">
+          <h3>Project Revival</h3>
+          <p>An anime sword combat game on Roblox with clans, abilities, NPC fights and a full menu flow. Built in monthly phases.</p>
+          <div class="tags"><span class="tag">Roblox</span><span class="tag">Combat</span><span class="tag">Ongoing</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="pc">
+        <div class="shot"><video src="assets/vid/jelly.mp4" poster="assets/img/jelly.webp" muted loop playsinline preload="none" data-hover></video></div>
+        <div class="body">
+          <h3>Jelly Pop Playroom</h3>
+          <p>A cute first person wave game. Pop the jelly monsters in a toy filled playroom with your bubble blaster.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">WebGL</span><span class="tag">Action</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="pc">
+        <div class="shot fit"><video src="assets/vid/minicade.mp4" poster="assets/img/minicade.webp" muted loop playsinline preload="none" data-hover style="object-fit:contain;background:#14102a"></video></div>
+        <div class="body">
+          <h3>Mini Cade Arcade</h3>
+          <p>Three original retro arcade games made for a mini arcade cabinet, playable with a joystick and three buttons.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">Arcade</span><span class="tag">Hardware</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="pc">
+        <div class="shot"><img src="assets/img/shooter.webp" alt="Wave shooter" loading="lazy"></div>
+        <div class="body">
+          <h3>Hall 7 Shooter</h3>
+          <p>A first person wave shooter that runs right in the browser, with clean lighting and smooth controls.</p>
+          <div class="tags"><span class="tag">WebGL</span><span class="tag">FPS</span><span class="tag">Browser</span></div>
+        </div>
+      </article>
+      <article class="game" data-cat="pc">
+        <div class="shot"><img src="assets/img/pilot.webp" alt="Pilot Dimension gameplay" loading="lazy"></div>
+        <div class="body">
+          <h3>Pilot Dimension</h3>
+          <p>A cartoon style flight game that teaches real flying. Take off, explore airspaces and practice traffic patterns and radio calls.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">Education</span><span class="tag">6 months</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Services</span>
+      <h2>What I can build for you</h2>
+      <p>Every service is ordered through Fiverr, so your payment is protected until you are happy with the work.</p>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <div class="ic">📱</div>
+        <h3>Basic Mobile Games</h3>
+        <p>Simple, fun 2D or 3D games for iOS and Android. Puzzles, runners, casual and hyper casual games with clean UI and smooth play.</p>
+        <span class="rating"><span class="stars">★</span> 4.7 (45)</span>
+        <a class="more" href="https://www.fiverr.com/zain_javaid/create-a-decent-2d-mobile-game" target="_blank" rel="noopener">View gig on Fiverr →</a>
+      </div>
+      <div class="svc">
+        <div class="ic">🚀</div>
+        <h3>Industry Level Mobile Games</h3>
+        <p>Full games ready for the App Store and Play Store with ads, in app purchases, online features and store publishing.</p>
+        <span class="rating"><span class="stars">★</span> 5.0 (12)</span>
+        <a class="more" href="https://www.fiverr.com/zain_javaid/make-industry-level-mobile-game-for-android-and-ios-for-playstore-and-appstore" target="_blank" rel="noopener">View gig on Fiverr →</a>
+      </div>
+      <div class="svc">
+        <div class="ic">🖥️</div>
+        <h3>PC Big Scale Games</h3>
+        <p>Large 3D games in Unity and Unreal Engine, plus Roblox games. Open worlds, combat, party games and multiplayer.</p>
+        <span class="rating"><span class="stars">★</span> 4.7 (45)</span>
+        <a class="more" href="https://www.fiverr.com/zain_javaid/create-a-decent-2d-mobile-game" target="_blank" rel="noopener">View gig on Fiverr →</a>
+      </div>
+      <div class="svc">
+        <div class="ic">🌐</div>
+        <h3>HTML5 Games</h3>
+        <p>Browser games and playable ads that load fast and run on any device, ready for web portals and ad networks.</p>
+        <span class="rating"><span class="stars">★</span> 5.0 (57)</span>
+        <a class="more" href="https://www.fiverr.com/zain_javaid/develop-html-5-high-quality-game-for-you" target="_blank" rel="noopener">View gig on Fiverr →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why work with me</span>
+      <h2>Your game, built the right way</h2>
+    </div>
+    <div class="promises">
+      <div class="pr"><div class="ic">✏️</div><h3>Made from scratch</h3><p>Every model, design and line of code is made for your game. We never use stolen models or assets, so there is no risk of copyright claims.</p></div>
+      <div class="pr"><div class="ic">🔑</div><h3>Full ownership</h3><p>When the project is done, the game is 100% yours. You get the complete source files and all the rights.</p></div>
+      <div class="pr"><div class="ic">📣</div><h3>Regular updates</h3><p>You are always in the loop. I share progress videos and test builds often, so you always know where your game stands.</p></div>
+      <div class="pr"><div class="ic">🔒</div><h3>No hidden fees</h3><p>The price is quoted and locked at the start of the project. If you want to add new features later, I quote them first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple from start to launch</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Share your idea</h3><p>Send me a message on Fiverr with your idea, references or design document.</p></div>
+      <div class="step"><h3>Clear plan &amp; locked price</h3><p>I reply with a plan, a timeline and a fixed price that stays locked. Big games are split into milestones.</p></div>
+      <div class="step"><h3>Build &amp; preview</h3><p>You get regular videos and test builds, so you see progress and give feedback early.</p></div>
+      <div class="step"><h3>Launch &amp; ownership</h3><p>You get the full source and all rights. I help you publish, and support continues after delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-top">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Reviews</span>
+        <h2>What clients say</h2>
+      </div>
+      <div class="score"><b>4.9</b><div><span class="stars">★★★★★</span><br>139 reviews on Fiverr</div></div>
+    </div>
+    <div class="quotes">
+      <div class="q"><div class="qs">★★★★★</div><p>“Excellent work and great communication throughout the project. The developer was patient, responsive, and delivered all requested features. The game works well, mobile support was added, Firebase access was transferred, and all issues were addressed professionally. I’m happy with the final result and would recommend working with him.”</p><div class="who"><span class="av">N</span><div><b>nxr_ai</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div></div></div>
+      <div class="q"><div class="qs">★★★★★</div><p>“This is one of the best Fiverr experiences I have ever had. Very seldom such a valuable service. Very professional communication and competent appearance. Thank you very much.”</p><div class="who"><span class="av">L</span><div><b>lucagarzi395</b><small>🇨🇭 Switzerland · ✓ Verified Fiverr order</small></div></div></div>
+      <div class="q"><div class="qs">★★★★★</div><p>“It is difficult working across international boundaries, but Zain has made this process fluid and easy to follow. He is very knowledgeable, yet communicates in a manner that the lay person can easily understand.”</p><div class="who"><span class="av">J</span><div><b>janicefenn597</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+      <div class="q"><div class="qs">★★★★★</div><p>“Amazing work from the seller. He has great understanding of my needs and works at a good pace. I am happy to continue with giving my project work to this seller.”</p><div class="who"><span class="av">K</span><div><b>kevinx91</b><small>🇬🇧 United Kingdom · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+    </div>
+    <div class="slider-head"><h3>More from happy clients</h3><div class="arrows"><button aria-label="Previous" data-dir="-1">←</button><button aria-label="Next" data-dir="1">→</button></div></div>
+    <div class="track" id="track">
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Zain Javaid truly excels in GAME DEVELOPMENT! His attention to detail and thorough documentation showcase his professionalism. Working with him was a breeze due to his quick responsiveness and deep understanding of the project, delivered right on time. Highly recommended!”</p><div class="who"><span class="av">T</span><div><b>tornado_tn</b><small>🇸🇦 Saudi Arabia · ✓ Verified Fiverr order</small></div></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Amazing work as always, #1 developer on Fiverr”</p><div class="who"><span class="av">J</span><div><b>jitter10</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Excellent game coder. Seems like he can do anything I throw at him.”</p><div class="who"><span class="av">S</span><div><b>sonofkem</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Probably the MOST patient and professional designer on Fiverr!”</p><div class="who"><span class="av">D</span><div><b>dascon22</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Very knowledgable! Very hardworking! Turning out a super quality game! Thank you!”</p><div class="who"><span class="av">T</span><div><b>tiffanymo</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Zain Javaid&#x27;s work is OUTSTANDING! His attention to details and professionalism truly exceeded my expectations. Working with him was a pleasure, as he was polite, fluent in communication, and always willing to go above and beyond.”</p><div class="who"><span class="av">E</span><div><b>egofighter</b><small>🇭🇰 Hong Kong · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Amazing work as expected, turned an idea to an actual game &amp; I’m loving it so far”</p><div class="who"><span class="av">J</span><div><b>jitter10</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Very cooperative, pays attention to details and delivers on time.”</p><div class="who"><span class="av">T</span><div><b>tibaalrawaf</b><small>🇦🇹 Austria · ✓ Verified Fiverr order</small></div></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Another fantastic month of development with Zain. Excited to see the progress we are able to make together!”</p><div class="who"><span class="av">B</span><div><b>bzay9020</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Loved working with Zain. Has broad knowledge of gaming and coding.”</p><div class="who"><span class="av">S</span><div><b>sonofkem</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Great job and delivered the milestone right on schedule!”</p><div class="who"><span class="av">M</span><div><b>mikeropelato</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Excellent job; very patient with me as I&#x27;m a non-technical person; made everything very clear and considered aspects that I had not noted. Very pleased.”</p><div class="who"><span class="av">J</span><div><b>janicefenn597</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Great work. good attention to detail and very fast with delivery”</p><div class="who"><span class="av">K</span><div><b>kevinx91</b><small>🇬🇧 United Kingdom · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Made me a great game extremely professional work.”</p><div class="who"><span class="av">C</span><div><b>chaddder</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Loved all the designs and the attention to detail, in terms coding very amazing attention and easy of access.”</p><div class="who"><span class="av">M</span><div><b>michael_gregg30</b><small>🇺🇸 United States · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+        <div class="q qs-slide"><div class="qs">★★★★★</div><p>“Great game developer!”</p><div class="who"><span class="av">I</span><div><b>ivo_hr</b><small>🇭🇷 Croatia · ✓ Verified Fiverr order</small></div><em>Repeat client</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>Have a game idea?</h2>
+      <p>Tell me about it on Fiverr. I usually reply within a couple of hours with clear next steps.</p>
+      <a class="btn btn-red" href="https://www.fiverr.com/zain_javaid" target="_blank" rel="noopener">Message me on Fiverr</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ZJ Studios · Zain Javaid</span>
+    <span>All orders and messages are handled through Fiverr.</span>
+  </div>
+</footer>
+
+<script>
+// filters
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.work .game').forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.cat!==f));
+}));
+// play card videos on hover (desktop) or when visible (touch)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch=matchMedia('(hover: none)').matches;
+document.querySelectorAll('video[data-hover]').forEach(v=>{
+  const card=v.closest('.game');
+  if(!touch){card.addEventListener('mouseenter',()=>{v.play().catch(()=>{})});card.addEventListener('mouseleave',()=>v.pause());}
+});
+if(touch&&!reduce&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.6});
+  document.querySelectorAll('video[data-hover]').forEach(v=>io.observe(v));
+}
+// review slider
+const tr=document.getElementById('track');
+const step=()=>{const c=tr.querySelector('.qs-slide');return c?c.offsetWidth+18:300};
+document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.dir;
+  if(d>0&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-5)tr.scrollTo({left:0});else tr.scrollBy({left:d*step()});}));
+let auto=reduce?null:setInterval(()=>{if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-5)tr.scrollTo({left:0});else tr.scrollBy({left:step()})},4500);
+tr.addEventListener('pointerenter',()=>{clearInterval(auto);auto=null});
+if(reduce)document.querySelectorAll('.hero video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+</script>
+</body>
+</html>
